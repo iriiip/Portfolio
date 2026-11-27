@@ -1,0 +1,70 @@
+/* Smooth theme transition */
+body {
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Categorized Tech Stack Links */
+.tech-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.65rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background-color: #F4F4F5;
+  color: #18181B;
+  border: 1px solid #E4E4E7;
+  transition: border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.dark .tech-link {
+  background-color: #18181B;
+  color: #E4E4E7;
+  border-color: #27272A;
+}
+
+.tech-link:hover {
+  border-color: #3B82F6;
+  color: #2563EB;
+  transform: translateY(-2px);
+}
+
+.dark .tech-link:hover {
+  color: #3B82F6;
+}
+
+/* Project Card Technology Squares */
+.project-tech-tag {
+display: inline-flex;
+align-items: center;
+padding: 0.25rem 0.55rem;
+border-radius: 0.45rem;
+font-family: "JetBrains Mono", monospace;
+font-size: 0.7rem;
+line-height: 1rem;
+background-color: #F4F4F5;
+color: #3F3F46;
+border: 1px solid #E4E4E7;
+}
+
+.dark .project-tech-tag {
+background-color: #18181B;
+color: #D4D4D8;
+border-color: #27272A;
+}
+
+/* Bento Project Card Micro-Interaction */
+.project-card {
+transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.project-card:hover {
+transform: translateY(-3px);
+}
+
+/* Toast Notification */
+#toast {
+transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}

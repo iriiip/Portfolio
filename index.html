@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uriel López Vidal — Web & Multiplatform Developer</title>
+  <meta name="description" content="Personal portfolio of Uriel López Vidal (@iriiip), Web and Multiplatform Software Developer." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Devicon CDN for Technology Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            canvasLight: '#FAFAFA',
+            cardLight: '#FFFFFF',
+            subtleLight: '#F4F4F5',
+            borderLight: '#E4E4E7',
+            textLight: '#09090B',
+            mutedLight: '#52525B',
+
+            canvasDark: '#09090B',
+            cardDark: '#111113',
+            subtleDark: '#18181B',
+            borderDark: '#27272A',
+            textDark: '#FAFAFA',
+            mutedDark: '#A1A1AA',
+
+            brand: '#2563EB',
+            brandSoft: '#3B82F6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-canvasLight text-textLight dark:bg-canvasDark dark:text-textDark font-sans antialiased selection:bg-brand selection:text-white min-h-screen flex flex-col">
+
+  <!-- =======================================================================
+  1. CABECERA (STICKY NAVBAR)
+  ======================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-canvasLight/80 dark:bg-canvasDark/80 border-b border-borderLight dark:border-borderDark">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a href="#" class="inline-flex items-center gap-2.5 font-mono text-sm tracking-tight group">
+        <span class="w-7 h-7 rounded-lg bg-textLight text-canvasLight dark:bg-textDark dark:text-canvasDark flex items-center justify-center font-semibold text-xs group-hover:scale-105 transition-transform">
+          ULV
+        </span>
+        <span class="font-semibold">uriel<span class="text-brand dark:text-brandSoft">.dev</span></span>
+      </a>
+
+      <!-- Navigation Links + Theme Toggle -->
+      <div class="flex items-center gap-4 sm:gap-7">
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-6 text-xs font-mono text-mutedLight dark:text-mutedDark">
+          <a href="#about" class="hover:text-textLight dark:hover:text-textDark transition-colors">About</a>
+          <a href="#projects" class="hover:text-textLight dark:hover:text-textDark transition-colors">Projects</a>
+          <a href="#stack" class="hover:text-textLight dark:hover:text-textDark transition-colors">Tech Stack</a>
+          <a href="#certifications" class="hover:text-textLight dark:hover:text-textDark transition-colors">Certifications</a>
+          <a href="#contact" class="hover:text-textLight dark:hover:text-textDark transition-colors">Contact</a>
+        </nav>
+
+        <!-- Theme Switcher -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2 rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark hover:border-brand/50 dark:hover:border-brandSoft/50 transition-colors"
+        >
+          <!-- Sun icon (visible in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block text-textDark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (visible in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden text-textLight" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Navigation -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-borderLight dark:border-borderDark px-5 py-2.5 flex items-center justify-between text-xs font-mono text-mutedLight dark:text-mutedDark overflow-x-auto gap-4">
+      <a href="#about" class="hover:text-textLight dark:hover:text-textDark whitespace-nowrap">About</a>
+      <a href="#projects" class="hover:text-textLight dark:hover:text-textDark whitespace-nowrap">Projects</a>
+      <a href="#stack" class="hover:text-textLight dark:hover:text-textDark whitespace-nowrap">Stack</a>
+      <a href="#certifications" class="hover:text-textLight dark:hover:text-textDark whitespace-nowrap">Certifications</a>
+      <a href="#contact" class="hover:text-textLight dark:hover:text-textDark whitespace-nowrap">Contact</a>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-5xl w-full mx-auto px-5 sm:px-8">
+
+    <!-- =======================================================================
+    HERO SECTION
+    ======================================================================== -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="max-w-3xl space-y-6">
+        <!-- Subtle Location & Language Pills -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-mutedLight dark:text-mutedDark">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Murcia, Spain
+          </span>
+          <span class="px-3 py-1 rounded-full bg-cardLight dark:bg-cardDark border border-borderLight dark:border-borderDark">
+            ES · EN (C1) · FR (B2)
+          </span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08]">
+          Uriel López Vidal
+        </h1>
+
+        <p class="text-xl sm:text-2xl font-medium text-mutedLight dark:text-mutedDark leading-snug">
+          Web & Multiplatform Software Developer crafting clean, reliable applications across browser and mobile ecosystems.
+        </p>
+
+        <!-- Primary Action + Download CV + Full Contact Bar -->
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <!-- Download CV Button -->
+          <a
+            href="./CVUrielLVEn.pdf"
+            download="CVUrielLVEn.pdf"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand text-white dark:bg-brandSoft dark:text-canvasDark font-mono text-sm font-medium hover:opacity-90 transition-opacity"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download CV</span>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/iriiip"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark hover:border-brand/50 dark:hover:border-brandSoft/50 text-sm font-mono transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/uriel-l%C3%B3pez-vidal-228465353/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark hover:border-brand/50 dark:hover:border-brandSoft/50 text-sm font-mono transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- Email + One-Click Copy -->
+          <div class="inline-flex items-center rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark overflow-hidden">
+            <a
+              href="mailto:uriellopezvidal@gmail.com"
+              class="px-4 py-2.5 text-sm font-mono hover:text-brand dark:hover:text-brandSoft transition-colors"
+            >
+              uriellopezvidal@gmail.com
+            </a>
+            <button
+              type="button"
+              onclick="copyEmail()"
+              aria-label="Copy email address"
+              title="Copy email"
+              class="px-3 py-2.5 border-l border-borderLight dark:border-borderDark text-xs font-mono text-mutedLight dark:text-mutedDark hover:text-textLight dark:hover:text-textDark hover:bg-subtleLight dark:hover:bg-subtleDark transition-colors"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+    2. SOBRE MÍ (ABOUT ME — BENTO LAYOUT)
+    ======================================================================== -->
+    <section id="about" class="py-12 sm:py-16 border-t border-borderLight dark:border-borderDark">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand dark:text-brandSoft">01 / About Me</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Who I am</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Main Narrative Card -->
+        <div class="md:col-span-2 rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4 text-base text-mutedLight dark:text-mutedDark leading-relaxed">
+            <p class="text-textLight dark:text-textDark font-medium text-lg">
+              I’m a software developer focused on building structured, maintainable products for both the web and mobile platforms.
+            </p>
+            <p>
+              With a background in <strong class="font-semibold text-textLight dark:text-textDark">Web Application Development (DAW)</strong> and <strong class="font-semibold text-textLight dark:text-textDark">Multiplatform Application Development (DAM)</strong>, I enjoy bridging solid backend logic with responsive, intuitive interfaces.
+            </p>
+            <p>
+              Whether designing RESTful services, structuring component-driven web apps, or building native and cross-platform mobile experiences, I care about clarity, clean architecture, and continuous learning.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-borderLight dark:border-borderDark flex flex-wrap gap-2 text-xs font-mono text-mutedLight dark:text-mutedDark">
+            <span class="px-2.5 py-1 rounded-md bg-subtleLight dark:bg-subtleDark">Clean Architecture</span>
+            <span class="px-2.5 py-1 rounded-md bg-subtleLight dark:bg-subtleDark">Web & Mobile</span>
+            <span class="px-2.5 py-1 rounded-md bg-subtleLight dark:bg-subtleDark">Agile / Git Flow</span>
+          </div>
+        </div>
+
+        <!-- Side Focus Cards -->
+        <div class="flex flex-col gap-5">
+          <div class="flex-1 rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 flex flex-col justify-between">
+            <span class="font-mono text-xs text-mutedLight dark:text-mutedDark">01 · Core Focus</span>
+            <div class="mt-4">
+              <h3 class="font-semibold text-base">Full-Stack Web</h3>
+              <p class="text-sm text-mutedLight dark:text-mutedDark mt-1">
+                Scalable backends with Java & Spring Boot or PHP & Laravel paired with reactive frontends in React and Angular.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex-1 rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 flex flex-col justify-between">
+            <span class="font-mono text-xs text-mutedLight dark:text-mutedDark">02 · Cross-Platform</span>
+            <div class="mt-4">
+              <h3 class="font-semibold text-base">Mobile & Interactive</h3>
+              <p class="text-sm text-mutedLight dark:text-mutedDark mt-1">
+                Android development with Kotlin, cross-platform apps with Flutter, and 2D game experiments in Godot.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+    3. PROYECTOS (PROJECTS — GITHUB SYNC + MANUAL OVERRIDE)
+    ======================================================================== -->
+    <section id="projects" class="py-12 sm:py-16 border-t border-borderLight dark:border-borderDark">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-brand dark:text-brandSoft">02 / Projects</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Selected Repositories</h2>
+        </div>
+
+        <a
+          href="https://github.com/iriiip?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs text-mutedLight dark:text-mutedDark hover:text-brand dark:hover:text-brandSoft transition-colors inline-flex items-center gap-1"
+        >
+          <span>github.com/iriiip</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- 3-Column Responsive Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Skeleton placeholders while fetching GitHub repositories -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 h-56 animate-pulse"></div>
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 h-56 animate-pulse"></div>
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 h-56 animate-pulse"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+    4. TECH STACK (CATEGORIZED GRID WITH ICONS & OFFICIAL LINKS)
+    ======================================================================== -->
+    <section id="stack" class="py-12 sm:py-16 border-t border-borderLight dark:border-borderDark">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand dark:text-brandSoft">03 / Tech Stack</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Technologies & Tools</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Category 1: Backend -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-mutedLight dark:text-mutedDark">Backend</h3>
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <a href="https://www.java.com/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-java-plain text-lg text-[#f89820]"></i>
+              <span>Java</span>
+            </a>
+            <a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-spring-original text-lg text-[#6db33f]"></i>
+              <span>Spring Boot</span>
+            </a>
+            <a href="https://www.php.net/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-php-plain text-lg text-[#777bb4]"></i>
+              <span>PHP</span>
+            </a>
+            <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-laravel-original text-lg text-[#ff2d20]"></i>
+              <span>Laravel</span>
+            </a>
+            <a href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-mysql-original text-lg text-[#4479a1]"></i>
+              <span>SQL</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Category 2: Web Frontend -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-mutedLight dark:text-mutedDark">Web Frontend</h3>
+            <span class="w-2 h-2 rounded-full bg-brandSoft"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <a href="https://react.dev/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-react-original text-lg text-[#61dafb]"></i>
+              <span>React</span>
+            </a>
+            <a href="https://angular.dev/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-angular-plain text-lg text-[#dd0031]"></i>
+              <span>Angular</span>
+            </a>
+            <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-typescript-plain text-lg text-[#3178c6]"></i>
+              <span>TypeScript</span>
+            </a>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-javascript-plain text-lg text-[#f7df1e]"></i>
+              <span>JavaScript</span>
+            </a>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-html5-plain text-lg text-[#e34f26]"></i>
+              <span>HTML5</span>
+            </a>
+            <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-css3-plain text-lg text-[#1572b6]"></i>
+              <span>CSS3</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Category 3: Multiplatform -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-mutedLight dark:text-mutedDark">Multiplatform</h3>
+            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <a href="https://kotlinlang.org/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-kotlin-plain text-lg text-[#7f52ff]"></i>
+              <span>Kotlin</span>
+            </a>
+            <a href="https://flutter.dev/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-flutter-plain text-lg text-[#02569b] dark:text-[#54c5f8]"></i>
+              <span>Flutter</span>
+            </a>
+            <a href="https://developer.android.com/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-android-plain text-lg text-[#3ddc84]"></i>
+              <span>Android</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Category 4: Game Dev & Tools -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-mutedLight dark:text-mutedDark">Game Dev & Tools</h3>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <a href="https://godotengine.org/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-godot-plain text-lg text-[#478cbf]"></i>
+              <span>Godot</span>
+            </a>
+            <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <svg class="w-4 h-4 text-[#478cbf] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>GDScript</span>
+            </a>
+            <a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer" class="tech-link group">
+              <i class="devicon-git-plain text-lg text-[#f05032]"></i>
+              <span>Git</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+    5. CERTIFICACIONES (CERTIFICATIONS — NO DATES)
+    ======================================================================== -->
+    <section id="certifications" class="py-12 sm:py-16 border-t border-borderLight dark:border-borderDark">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand dark:text-brandSoft">04 / Certifications</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Credentials & Languages</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Certification 1: React -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-brand/10 text-brand dark:bg-brandSoft/15 dark:text-brandSoft">
+              Frontend Development
+            </span>
+            <h3 class="text-base font-semibold tracking-tight">React Certification</h3>
+            <p class="text-sm text-mutedLight dark:text-mutedDark">
+              Component architecture, state management, hooks, and modern reactive UI patterns.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-borderLight dark:border-borderDark flex items-center justify-between text-xs font-mono text-mutedLight dark:text-mutedDark">
+            <span>OpenWebinars</span>
+            <span>Verified</span>
+          </div>
+        </div>
+
+        <!-- Certification 2: English C1 -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-subtleLight dark:bg-subtleDark text-mutedLight dark:text-mutedDark">
+              Language Proficiency
+            </span>
+            <h3 class="text-base font-semibold tracking-tight">C1 Advanced English</h3>
+            <p class="text-sm text-mutedLight dark:text-mutedDark">
+              Full professional proficiency for technical documentation, international teams, and communication.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-borderLight dark:border-borderDark flex items-center justify-between text-xs font-mono text-mutedLight dark:text-mutedDark">
+            <span>Cambridge Assessment</span>
+            <span>Level C1</span>
+          </div>
+        </div>
+
+        <!-- Certification 3: French B2 -->
+        <div class="rounded-2xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-subtleLight dark:bg-subtleDark text-mutedLight dark:text-mutedDark">
+              Language Proficiency
+            </span>
+            <h3 class="text-base font-semibold tracking-tight">DELF B2 French</h3>
+            <p class="text-sm text-mutedLight dark:text-mutedDark">
+              Independent upper-intermediate command in written and spoken French communication.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-borderLight dark:border-borderDark flex items-center justify-between text-xs font-mono text-mutedLight dark:text-mutedDark">
+            <span>Alliance Française</span>
+            <span>Level B2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+  6. FOOTER / CONTACTO (COMPACT BAR + CENTERED COPYRIGHT)
+  ======================================================================== -->
+  <footer id="contact" class="mt-12 border-t border-borderLight dark:border-borderDark bg-cardLight/60 dark:bg-cardDark/60">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col items-center justify-center gap-5">
+      <!-- Compact Contact & CV Row -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <!-- GitHub -->
+        <a
+          href="https://github.com/iriiip"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark hover:border-brand/50 dark:hover:border-brandSoft/50 text-xs font-mono transition-colors"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/uriel-l%C3%B3pez-vidal-228465353/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark hover:border-brand/50 dark:hover:border-brandSoft/50 text-xs font-mono transition-colors"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <!-- Email + One-Click Copy -->
+        <div class="inline-flex items-center rounded-xl border border-borderLight dark:border-borderDark bg-cardLight dark:bg-cardDark overflow-hidden">
+          <a
+            href="mailto:uriellopezvidal@gmail.com"
+            class="px-3.5 py-2 text-xs font-mono hover:text-brand dark:hover:text-brandSoft transition-colors"
+          >
+            uriellopezvidal@gmail.com
+          </a>
+          <button
+            type="button"
+            onclick="copyEmail()"
+            aria-label="Copy email address"
+            title="Copy email"
+            class="px-2.5 py-2 border-l border-borderLight dark:border-borderDark text-xs font-mono text-mutedLight dark:text-mutedDark hover:text-textLight dark:hover:text-textDark hover:bg-subtleLight dark:hover:bg-subtleDark transition-colors"
+          >
+            Copy
+          </button>
+        </div>
+
+        <!-- Download CV -->
+        <a
+          href="./CVUrielLVEn.pdf"
+          download="CVUrielLVEn.pdf"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand text-white dark:bg-brandSoft dark:text-canvasDark font-mono text-xs font-medium hover:opacity-90 transition-opacity"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Download CV</span>
+        </a>
+      </div>
+
+      <!-- Centered Copyright -->
+      <p class="text-xs font-mono text-mutedLight dark:text-mutedDark text-center">
+        © 2026 Uriel López Vidal. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 px-4 py-2.5 rounded-xl bg-textLight text-canvasLight dark:bg-textDark dark:text-canvasDark font-mono text-xs shadow-lg"
+  >
+    Email copied to clipboard
+  </div>
+
+  <!-- External Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
